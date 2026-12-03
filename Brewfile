@@ -61,6 +61,8 @@ brew "stripe/stripe-cli/stripe" unless ghastly || work
 brew "summarize" unless work
 # Terminal multiplexer
 brew "tmux"
+# Extract RAR, 7z, zip and other archives (`unar file.rar`)
+brew "unar"
 # Generate your Xcode project from a spec file and your folder structure
 brew "xcodegen" unless work
 # Password manager that keeps all passwords secure behind one password
