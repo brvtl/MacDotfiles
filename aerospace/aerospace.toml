@@ -157,6 +157,27 @@ run = 'layout floating'
 if.app-id = 'com.1password.1password'
 run = 'layout floating'
 [[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.meta.endo'   # Muse
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.electron.dockerdesktop'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.express.vpn'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'io.tailscale.ipn.macsys'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.Preview'
+run = 'layout floating'
+[[on-window-detected]]
 if.window-title-regex-substring = 'Picture.in.Picture'
 run = 'layout floating'
 
@@ -182,6 +203,23 @@ run = 'move-node-to-workspace 2'
 if.app-id = 'company.thebrowser.dia'
 run = 'move-node-to-workspace 2'
 
+# Workspace 3: mail, notes, calendar
+[[on-window-detected]]
+if.app-id = 'com.apple.mail'
+run = 'move-node-to-workspace 3'
+[[on-window-detected]]
+if.app-id = 'com.apple.Notes'
+run = 'move-node-to-workspace 3'
+[[on-window-detected]]
+if.app-id = 'com.apple.AddressBook'
+run = 'move-node-to-workspace 3'
+[[on-window-detected]]
+if.app-id = 'com.apple.iCal'
+run = 'move-node-to-workspace 3'
+[[on-window-detected]]
+if.app-id = 'com.apple.reminders'
+run = 'move-node-to-workspace 3'
+
 # Workspace 4: chat
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
@@ -195,3 +233,14 @@ run = 'move-node-to-workspace 4'
 [[on-window-detected]]
 if.app-id = 'org.whispersystems.signal-desktop'
 run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'com.apple.MobileSMS'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'keybase.Electron'
+run = 'move-node-to-workspace 4'
+
+# Workspace 5: hobby apps (games on Arch)
+[[on-window-detected]]
+if.app-id = 'com.bambulab.bambu-studio'
+run = 'move-node-to-workspace 5'

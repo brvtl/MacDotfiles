@@ -1,14 +1,14 @@
 #!/bin/bash
 # SketchyBar: the polybar replacement for AeroSpace (Gruvbox, FiraCode Nerd Font).
 # Sits just under the macOS menu bar. Workspaces on the left (focused one
-# yellow, empty ones hidden), focused app next to them, date/time centred.
+# yellow, empty ones hidden) and the focused app. No clock: the menu bar
+# and tmux already show the time.
 # AeroSpace starts it and sends `aerospace_workspace_change` on every switch.
 
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 export PATH="/opt/homebrew/bin:$PATH"
 
 BG=0xff282828
-BG1=0xff3c3836
 FG=0xffebdbb2
 YELLOW=0xfffabd2f
 
@@ -40,9 +40,5 @@ done
 sketchybar --add item front_app left \
   --subscribe front_app front_app_switched \
   --set front_app label.color=$YELLOW script="$PLUGIN_DIR/front_app.sh"
-
-sketchybar --add item clock center \
-  --set clock update_freq=5 icon="󰃭" icon.color=$YELLOW \
-        background.color=$BG1 script="$PLUGIN_DIR/clock.sh"
 
 sketchybar --update
