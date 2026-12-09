@@ -32,8 +32,9 @@ log_error() { echo -e "${RED}[ERROR]${NC} $1"; }
 # =============================================================================
 
 # Machine profile, "personal" (default) or "work", kept in a machine-local
-# file. `DOTFILES_PROFILE=work ./install.sh` sets it; the Brewfile reads the
-# file (brew drops other env vars) and work skips personal apps and git identity.
+# file. `DOTFILES_PROFILE=work ./install.sh` sets it. Work installs from its own
+# gitignored Brewfile.work, writes a work git identity, and leaves Claude Code's
+# settings.json alone.
 PROFILE_FILE="$XDG_CONFIG_HOME/dotfiles/profile"
 
 setup_profile() {
@@ -148,22 +149,36 @@ migrate_data() {
 
 # Homebrew 7 refuses to load formulae/casks from third-party taps until they
 # are trusted, and an untrusted tap's dependencies are invisible to cleanup
-# (which is how emacs-plus lost its jpeg). Trust the Brewfile's taps for this
-# profile up front; trusting works before a tap is added.
+# (which is how emacs-plus lost its jpeg). Trust the Brewfile's taps up
+# front; trusting works before a tap is added.
 trust_taps() {
     brew trust --help &>/dev/null || return 0
     local taps
-    taps=$(HOMEBREW_NO_AUTO_UPDATE=1 brew bundle list --tap --file="$SCRIPT_DIR/Brewfile" 2>/dev/null)
+    taps=$(HOMEBREW_NO_AUTO_UPDATE=1 brew bundle list --tap --file="$BREWFILE" 2>/dev/null)
     [ -n "$taps" ] || return 0
     # shellcheck disable=SC2086 # one tap name per word
     brew trust --tap $taps >/dev/null
     log_success "Trusted taps: $(echo $taps)"
 }
 
+# Work Macs keep their own package list in Brewfile.work (gitignored, since
+# a work Mac can't push here); everything else uses the shared Brewfile.
+select_brewfile() {
+    BREWFILE="$SCRIPT_DIR/Brewfile"
+    if [ "$PROFILE" = work ]; then
+        if [ -f "$SCRIPT_DIR/Brewfile.work" ]; then
+            BREWFILE="$SCRIPT_DIR/Brewfile.work"
+        else
+            log_warn "Work profile but no Brewfile.work; using the shared Brewfile"
+        fi
+    fi
+}
+
 install_packages() {
+    select_brewfile
     trust_taps
-    log_info "Installing Homebrew packages from Brewfile..."
-    brew bundle install --file="$SCRIPT_DIR/Brewfile"
+    log_info "Installing Homebrew packages from $(basename "$BREWFILE")..."
+    brew bundle install --file="$BREWFILE"
     log_success "Homebrew packages installed"
 }
 
@@ -237,7 +252,20 @@ setup_claude() {
     mkdir -p "$claude_dir"
     [ -L "$HOME/.claude" ] || create_symlink "$claude_dir" "$HOME/.claude"
 
-    create_symlink "$SCRIPT_DIR/claude/settings.json" "$claude_dir/settings.json"
+    # Work keeps its own settings.json (managed settings, its own plugins)
+    local settings="$claude_dir/settings.json"
+    if [ "$PROFILE" = work ]; then
+        # An earlier install may have linked it into the repo: keep the content
+        # as a plain local file instead.
+        if [ -L "$settings" ] && [ "$(readlink "$settings")" = "$SCRIPT_DIR/claude/settings.json" ]; then
+            rm "$settings"
+            cp "$SCRIPT_DIR/claude/settings.json" "$settings"
+            log_success "Replaced the settings.json symlink with a local copy"
+        fi
+        log_info "Work profile: leaving $settings alone"
+    else
+        create_symlink "$SCRIPT_DIR/claude/settings.json" "$settings"
+    fi
     create_symlink "$SCRIPT_DIR/claude/commands" "$claude_dir/commands"
     create_symlink "$SCRIPT_DIR/claude/awesome-statusline.sh" "$claude_dir/awesome-statusline.sh"
 }

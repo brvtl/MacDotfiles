@@ -30,7 +30,7 @@ This is a macOS user dotfiles repository containing shell configuration, termina
 - **tmux sessions**: a `session-closed` hook (`tmux/scripts/save-on-close.sh`) re-saves resurrect so killed sessions aren't restored
 - **Editor**: `subl -w` for $EDITOR (Doom Emacs also configured, DOOMDIR=~/.config/doom)
 - **Git signing**: SSH, `~/.ssh/id_ed25519_signing` key file (no 1Password)
-- **Profiles**: `personal` (default) or `work`, in `~/.config/dotfiles/profile`, set by `DOTFILES_PROFILE=work ./install.sh`. The Brewfile reads the file (brew strips other env vars); mark personal-only entries `unless work`. Work writes `git/config.local`
+- **Profiles**: `personal` (default) or `work`, in `~/.config/dotfiles/profile`, set by `DOTFILES_PROFILE=work ./install.sh`. Work installs from a gitignored `Brewfile.work` (the shared Brewfile has no work conditions; a work Mac can't push here), doesn't link `claude/settings.json`, and writes `git/config.local`
 - **Version manager**: mise (`mise activate zsh` in `zsh/.zshrc`); global tools in `mise/config.toml`, projects may still use `.tool-versions`
 - **Secrets**: not via 1Password (no `op run`). SSH and git signing use key files in `~/.ssh` (no 1Password agent, no Touch ID); `~/.ssh/config` is per-machine, not in this repo
 - **Theme**: Gruvbox Dark everywhere
