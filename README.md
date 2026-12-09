@@ -32,7 +32,7 @@ Refresh the Brewfile after installing things: `brew bundle dump --file=Brewfile 
 - **LazyGit** - Terminal UI for git
 - **tmux** - oh-my-tmux + Gruvbox pill status bar, resurrect/continuum, fzf session picker, searchable cheatsheet (`prefix ?`), every terminal starts in tmux
 - **Doom Emacs** - Go, Python, JS/TS, Terraform, Magit
-- **AeroSpace** - i3-style tiling ported from ArchDotfiles (mod = Option, where Super sits on a PC keyboard: `hjkl` focus, `shift+hjkl` move, `1`–`0` workspaces, `r` resize). ⌥/ opens the cheatsheet, ⌥⇧d/g/a/u/i/m toggle Discord/Grok Bot/Spotify/Muse/Claude/Messages as i3-style scratchpads. SketchyBar replaces the auto-hidden macOS menu bar (`macos/defaults.sh`, not on work) with workspaces, battery and clock; JankyBorders draws the focus border. Personal Macs only; quit AeroSpace from the menu bar to go back to normal windows
+- **AeroSpace** - i3-style tiling ported from ArchDotfiles (mod = Option, where Super sits on a PC keyboard: `hjkl` focus, `shift+hjkl` move, `1`–`0` workspaces, `r` resize). ⌥/ opens the cheatsheet, ⌥⇧d/g/a/u/i/m toggle Discord/Grok Bot/Spotify/Muse/Claude/Messages as i3-style scratchpads. SketchyBar replaces the auto-hidden macOS menu bar (`macos/defaults.sh`) with workspaces, battery and clock; JankyBorders draws the focus border. Personal and work profiles (Teams on 4, Outlook on 5); quit AeroSpace from the menu bar to go back to normal windows
 - **Starship** - Cross-shell prompt
 - **Claude Code** - AI dev tool config + agents
 

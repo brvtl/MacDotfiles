@@ -24,11 +24,8 @@ defaults write com.apple.dock mru-spaces -bool false           # don't reorder S
 
 # --- Menu bar ---------------------------------------------------------------
 # Auto-hide the menu bar: SketchyBar (started by AeroSpace) takes its place.
-# Not on the work profile, which skips AeroSpace and SketchyBar.
-profile=$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/profile" 2>/dev/null || true)
-if [ "$profile" != work ]; then
-    defaults write NSGlobalDomain _HIHideMenuBar -bool true
-fi
+# Its status icons (VPN, MDM agents) are still there: touch the top edge.
+defaults write NSGlobalDomain _HIHideMenuBar -bool true
 
 # --- Finder -----------------------------------------------------------------
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true

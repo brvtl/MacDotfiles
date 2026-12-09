@@ -33,8 +33,8 @@ Opt+Shift+m            Messages scratchpad toggle
 1                      terminal (Ghostty, iTerm)
 2                      browser (Chrome, Dia, Arc, Safari)
 3                      code (Sublime, Xcode, Docker)
-4                      chat (Slack, Telegram, WhatsApp, Signal, Keybase, Zoom)
-5                      mail, notes, calendar
+4                      chat (Teams, Slack, Telegram, WhatsApp, Signal, Keybase, Zoom)
+5                      mail, notes, calendar (Outlook, Mail, Notes, Calendar)
 6                      media (Music, Transmission)
 7                      hobby (Bambu Studio, MyWhoosh, GarageBand, iMovie)
 

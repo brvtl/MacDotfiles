@@ -14,8 +14,8 @@ work = File.exist?(profile_file) && File.read(profile_file).strip == "work"
 
 tap "bitwise-media-group/tap" unless work
 tap "d12frosted/emacs-plus"
-tap "felixkratz/formulae" unless ghastly || work
-tap "nikitabobko/tap" unless ghastly || work
+tap "felixkratz/formulae" unless ghastly
+tap "nikitabobko/tap" unless ghastly
 tap "stripe/stripe-cli" unless work
 # Official Amazon AWS command-line interface
 brew "awscli"
@@ -62,9 +62,9 @@ brew "stripe/stripe-cli/stripe" unless ghastly || work
 # Multi-modal AI tool to extract and summarize content
 brew "summarize" unless work
 # Window borders for the focused window (JankyBorders, started by AeroSpace)
-brew "felixkratz/formulae/borders" unless ghastly || work
+brew "felixkratz/formulae/borders" unless ghastly
 # Status bar with workspaces and clock (config: sketchybar/, started by AeroSpace)
-brew "felixkratz/formulae/sketchybar" unless ghastly || work
+brew "felixkratz/formulae/sketchybar" unless ghastly
 # Terminal multiplexer
 brew "tmux"
 # Extract RAR, 7z, zip and other archives (`unar file.rar`)
@@ -74,7 +74,7 @@ brew "xcodegen" unless work
 # Password manager that keeps all passwords secure behind one password
 cask "1password" unless work
 # i3-style tiling window manager (config: aerospace/aerospace.toml)
-cask "nikitabobko/tap/aerospace" unless ghastly || work
+cask "nikitabobko/tap/aerospace" unless ghastly
 # Chromium based browser
 cask "arc" unless work
 # 3D model slicing software for 3D printers, maintained by Bambu Lab

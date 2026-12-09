@@ -148,7 +148,8 @@ k = ['join-with up', 'mode main']
 l = ['join-with right', 'mode main']
 
 # --- App placement -----------------------------------------------------------
-# 1 Terminal · 2 Browser · 3 Code · 4 Chat · 5 Mail/Notes · 6 Media · 7 Hobby
+# 1 Terminal · 2 Browser · 3 Code · 4 Chat (Teams) · 5 Mail/Notes (Outlook) · 6 Media · 7 Hobby
+# Shared by the personal and work profiles; rules for apps a Mac doesn't have do nothing.
 # Apps not listed tile on whatever workspace you're on. First match wins.
 # Find an app's id with: osascript -e 'id of app "Name"'
 
@@ -208,6 +209,17 @@ run = 'layout floating'
 if.window-title-regex-substring = 'Picture.in.Picture'
 run = 'layout floating'
 
+# Teams and Outlook pop-ups float; their main windows go to 4 and 5 below.
+# Teams's call window and pop-out chats tile next to the main window on 4.
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
+if.window-title-regex-substring = '(?i)notification'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Outlook'
+if.window-title-regex-substring = '(?i)reminder'
+run = 'layout floating'
+
 # 1: Terminal. Only sorted when AeroSpace starts; a new terminal (⌥Enter)
 # opens next to the focused window, wherever you are.
 [[on-window-detected]]
@@ -263,6 +275,9 @@ run = 'move-node-to-workspace 4'
 [[on-window-detected]]
 if.app-id = 'us.zoom.xos'
 run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
+run = 'move-node-to-workspace 4'
 
 # 5: Mail, notes, calendar
 [[on-window-detected]]
@@ -279,6 +294,9 @@ if.app-id = 'com.apple.reminders'
 run = 'move-node-to-workspace 5'
 [[on-window-detected]]
 if.app-id = 'com.apple.AddressBook'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Outlook'
 run = 'move-node-to-workspace 5'
 
 # 6: Media
