@@ -134,38 +134,23 @@ j = ['join-with down', 'mode main']
 k = ['join-with up', 'mode main']
 l = ['join-with right', 'mode main']
 
-# --- App placement (i3 assign / for_window) ---------------------------------
+# --- App placement -----------------------------------------------------------
+# 1 Terminal · 2 Browser · 3 Code · 4 Chat · 5 AI · 6 Mail/Notes · 7 Media · 8 Hobby
+# Apps not listed tile on whatever workspace you're on. First match wins.
+# Find an app's id with: osascript -e 'id of app "Name"'
 
-# Floating: i3 scratchpad apps, plus macOS panels that don't tile well
+# Floating: small utility windows that don't tile well
 [[on-window-detected]]
-if.app-id = 'com.hnc.Discord'
+if.app-id = 'com.apple.finder'
 run = 'layout floating'
 [[on-window-detected]]
-if.app-id = 'com.spotify.client'
-run = 'layout floating'
-[[on-window-detected]]
-if.app-id = 'com.anysphere.sand'   # Grok Bot
-run = 'layout floating'
-[[on-window-detected]]
-if.app-id = 'com.anthropic.claudefordesktop'
+if.app-id = 'com.1password.1password'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.apple.systempreferences'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.apple.calculator'
-run = 'layout floating'
-[[on-window-detected]]
-if.app-id = 'com.1password.1password'
-run = 'layout floating'
-[[on-window-detected]]
-if.app-id = 'com.apple.finder'
-run = 'layout floating'
-[[on-window-detected]]
-if.app-id = 'com.meta.endo'   # Muse
-run = 'layout floating'
-[[on-window-detected]]
-if.app-id = 'com.electron.dockerdesktop'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.express.vpn'
@@ -183,9 +168,8 @@ run = 'layout floating'
 if.window-title-regex-substring = 'Picture.in.Picture'
 run = 'layout floating'
 
-# Workspace 1: terminals and editors. Terminals only when AeroSpace starts
-# (sorting what's already open); a new one opens where you are, next to the
-# focused window, like mod+Enter in i3.
+# 1: Terminal. Only sorted when AeroSpace starts; a new terminal (⌥Enter)
+# opens next to the focused window, wherever you are.
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
 if.during-aerospace-startup = true
@@ -194,39 +178,33 @@ run = 'move-node-to-workspace 1'
 if.app-id = 'com.googlecode.iterm2'
 if.during-aerospace-startup = true
 run = 'move-node-to-workspace 1'
-[[on-window-detected]]
-if.app-id = 'com.sublimetext.4'
-run = 'move-node-to-workspace 1'
 
-# Workspace 2: browsers
+# 2: Browser
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+if.app-id = 'company.thebrowser.dia'
 run = 'move-node-to-workspace 2'
 [[on-window-detected]]
 if.app-id = 'company.thebrowser.Browser'
 run = 'move-node-to-workspace 2'
 [[on-window-detected]]
-if.app-id = 'company.thebrowser.dia'
+if.app-id = 'com.apple.Safari'
 run = 'move-node-to-workspace 2'
 
-# Workspace 3: mail, notes, calendar
+# 3: Code
 [[on-window-detected]]
-if.app-id = 'com.apple.mail'
+if.app-id = 'com.sublimetext.4'
 run = 'move-node-to-workspace 3'
 [[on-window-detected]]
-if.app-id = 'com.apple.Notes'
+if.app-id = 'com.apple.dt.Xcode'
 run = 'move-node-to-workspace 3'
 [[on-window-detected]]
-if.app-id = 'com.apple.AddressBook'
-run = 'move-node-to-workspace 3'
-[[on-window-detected]]
-if.app-id = 'com.apple.iCal'
-run = 'move-node-to-workspace 3'
-[[on-window-detected]]
-if.app-id = 'com.apple.reminders'
+if.app-id = 'com.electron.dockerdesktop'
 run = 'move-node-to-workspace 3'
 
-# Workspace 4: chat
+# 4: Chat
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
 run = 'move-node-to-workspace 4'
@@ -243,10 +221,70 @@ run = 'move-node-to-workspace 4'
 if.app-id = 'com.apple.MobileSMS'
 run = 'move-node-to-workspace 4'
 [[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
 if.app-id = 'keybase.Electron'
 run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'us.zoom.xos'
+run = 'move-node-to-workspace 4'
 
-# Workspace 5: hobby apps (games on Arch)
+# 5: AI
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.openai.chat'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.openai.codex'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.anysphere.sand'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.meta.endo'
+run = 'move-node-to-workspace 5'
+
+# 6: Mail, notes, calendar
+[[on-window-detected]]
+if.app-id = 'com.apple.mail'
+run = 'move-node-to-workspace 6'
+[[on-window-detected]]
+if.app-id = 'com.apple.Notes'
+run = 'move-node-to-workspace 6'
+[[on-window-detected]]
+if.app-id = 'com.apple.iCal'
+run = 'move-node-to-workspace 6'
+[[on-window-detected]]
+if.app-id = 'com.apple.reminders'
+run = 'move-node-to-workspace 6'
+[[on-window-detected]]
+if.app-id = 'com.apple.AddressBook'
+run = 'move-node-to-workspace 6'
+
+# 7: Media
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = 'move-node-to-workspace 7'
+[[on-window-detected]]
+if.app-id = 'com.apple.Music'
+run = 'move-node-to-workspace 7'
+[[on-window-detected]]
+if.app-id = 'org.m0k.transmission'
+run = 'move-node-to-workspace 7'
+
+# 8: Hobby
 [[on-window-detected]]
 if.app-id = 'com.bambulab.bambu-studio'
-run = 'move-node-to-workspace 5'
+run = 'move-node-to-workspace 8'
+[[on-window-detected]]
+if.app-id = 'com.whoosh.whooshgame'
+run = 'move-node-to-workspace 8'
+[[on-window-detected]]
+if.app-id = 'com.apple.garageband10'
+run = 'move-node-to-workspace 8'
+[[on-window-detected]]
+if.app-id = 'com.apple.iMovieApp'
+run = 'move-node-to-workspace 8'
