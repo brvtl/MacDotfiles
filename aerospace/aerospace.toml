@@ -111,6 +111,16 @@ alt-shift-0 = ['move-node-to-workspace 10', 'exec-and-forget /opt/homebrew/bin/s
 alt-tab = 'workspace-back-and-forth'
 alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
+# Cheatsheet (tmux + these keys), like Super+/ on Arch
+alt-slash = 'exec-and-forget ~/.config/aerospace/cheatsheet.sh'
+
+# Scratchpads, as on Arch: toggle the app onto this workspace / hide it
+alt-shift-d = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.hnc.Discord'
+alt-shift-g = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.anysphere.sand'
+alt-shift-a = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.spotify.client'
+alt-shift-u = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.meta.endo'
+alt-shift-i = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.anthropic.claudefordesktop'
+
 alt-shift-c = 'reload-config'
 alt-r = 'mode resize'
 # Service mode: join windows (i3 split h/v), reset layout, float toggle
@@ -135,9 +145,33 @@ k = ['join-with up', 'mode main']
 l = ['join-with right', 'mode main']
 
 # --- App placement -----------------------------------------------------------
-# 1 Terminal · 2 Browser · 3 Code · 4 Chat · 5 AI · 6 Mail/Notes · 7 Media · 8 Hobby
+# 1 Terminal · 2 Browser · 3 Code · 4 Chat · 5 Mail/Notes · 6 Media · 7 Hobby
 # Apps not listed tile on whatever workspace you're on. First match wins.
 # Find an app's id with: osascript -e 'id of app "Name"'
+
+# Scratchpad apps float wherever they open; ⌥⇧letter toggles them
+# (scratchpad.sh hides them on workspace S, which the bar leaves out).
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.anysphere.sand'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.meta.endo'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.openai.codex'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.openai.chat'
+run = 'layout floating'
 
 # Floating: small utility windows that don't tile well
 [[on-window-detected]]
@@ -221,70 +255,47 @@ run = 'move-node-to-workspace 4'
 if.app-id = 'com.apple.MobileSMS'
 run = 'move-node-to-workspace 4'
 [[on-window-detected]]
-if.app-id = 'com.hnc.Discord'
-run = 'move-node-to-workspace 4'
-[[on-window-detected]]
 if.app-id = 'keybase.Electron'
 run = 'move-node-to-workspace 4'
 [[on-window-detected]]
 if.app-id = 'us.zoom.xos'
 run = 'move-node-to-workspace 4'
 
-# 5: AI
-[[on-window-detected]]
-if.app-id = 'com.anthropic.claudefordesktop'
-run = 'move-node-to-workspace 5'
-[[on-window-detected]]
-if.app-id = 'com.openai.chat'
-run = 'move-node-to-workspace 5'
-[[on-window-detected]]
-if.app-id = 'com.openai.codex'
-run = 'move-node-to-workspace 5'
-[[on-window-detected]]
-if.app-id = 'com.anysphere.sand'
-run = 'move-node-to-workspace 5'
-[[on-window-detected]]
-if.app-id = 'com.meta.endo'
-run = 'move-node-to-workspace 5'
-
-# 6: Mail, notes, calendar
+# 5: Mail, notes, calendar
 [[on-window-detected]]
 if.app-id = 'com.apple.mail'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 5'
 [[on-window-detected]]
 if.app-id = 'com.apple.Notes'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 5'
 [[on-window-detected]]
 if.app-id = 'com.apple.iCal'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 5'
 [[on-window-detected]]
 if.app-id = 'com.apple.reminders'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 5'
 [[on-window-detected]]
 if.app-id = 'com.apple.AddressBook'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 5'
 
-# 7: Media
-[[on-window-detected]]
-if.app-id = 'com.spotify.client'
-run = 'move-node-to-workspace 7'
+# 6: Media
 [[on-window-detected]]
 if.app-id = 'com.apple.Music'
-run = 'move-node-to-workspace 7'
+run = 'move-node-to-workspace 6'
 [[on-window-detected]]
 if.app-id = 'org.m0k.transmission'
-run = 'move-node-to-workspace 7'
+run = 'move-node-to-workspace 6'
 
-# 8: Hobby
+# 7: Hobby
 [[on-window-detected]]
 if.app-id = 'com.bambulab.bambu-studio'
-run = 'move-node-to-workspace 8'
+run = 'move-node-to-workspace 7'
 [[on-window-detected]]
 if.app-id = 'com.whoosh.whooshgame'
-run = 'move-node-to-workspace 8'
+run = 'move-node-to-workspace 7'
 [[on-window-detected]]
 if.app-id = 'com.apple.garageband10'
-run = 'move-node-to-workspace 8'
+run = 'move-node-to-workspace 7'
 [[on-window-detected]]
 if.app-id = 'com.apple.iMovieApp'
-run = 'move-node-to-workspace 8'
+run = 'move-node-to-workspace 7'

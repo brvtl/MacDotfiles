@@ -32,7 +32,7 @@ Refresh the Brewfile after installing things: `brew bundle dump --file=Brewfile 
 - **LazyGit** - Terminal UI for git
 - **tmux** - oh-my-tmux + Gruvbox pill status bar, resurrect/continuum, fzf session picker, searchable cheatsheet (`prefix ?`), every terminal starts in tmux
 - **Doom Emacs** - Go, Python, JS/TS, Terraform, Magit
-- **AeroSpace** - i3-style tiling ported from ArchDotfiles (mod = Option, where Super sits on a PC keyboard: `hjkl` focus, `shift+hjkl` move, `1`–`0` workspaces, `r` resize). SketchyBar under the menu bar shows workspaces and the clock; JankyBorders draws the focus border. Personal Macs only; quit AeroSpace from the menu bar to go back to normal windows
+- **AeroSpace** - i3-style tiling ported from ArchDotfiles (mod = Option, where Super sits on a PC keyboard: `hjkl` focus, `shift+hjkl` move, `1`–`0` workspaces, `r` resize). ⌥/ opens the cheatsheet, ⌥⇧d/g/a/u/i toggle Discord/Grok Bot/Spotify/Muse/Claude as i3-style scratchpads. SketchyBar under the menu bar shows workspaces and the clock; JankyBorders draws the focus border. Personal Macs only; quit AeroSpace from the menu bar to go back to normal windows
 - **Starship** - Cross-shell prompt
 - **Claude Code** - AI dev tool config + agents
 
@@ -52,6 +52,7 @@ Everything lives under `~/.config/` via directory symlinks:
 ~/.config/doom/              -> repo/doom/
 ~/.config/aerospace/         -> repo/aerospace/
 ~/.config/sketchybar/        -> repo/sketchybar/
+~/.config/cheatsheet/        -> repo/cheatsheet/ (Mac keys, shown with the tmux sheet by ⌥/)
 ~/.claude                    -> ~/.config/claude/ (real dir; settings.json, commands/, statusline -> repo/claude/)
 ```
 

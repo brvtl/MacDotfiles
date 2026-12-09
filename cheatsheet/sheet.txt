@@ -1,0 +1,44 @@
+# Mac desktop cheatsheet; the tmux sections live in ~/.config/tmux/cheatsheet.txt
+# (shared with ArchDotfiles). Both are shown by ⌥/ (floating window),
+# C-a ? / Cmd+/ (tmux popup) and `cheat` (shell).
+# Format: "## section" headers, then "keys  description" separated by 2+ spaces.
+# On the Mac, tmux's Alt keys are Cmd in Ghostty (Option belongs to AeroSpace).
+
+## aerospace
+Opt+/                  this cheatsheet
+Opt+Return             new terminal, tiled next to this window
+Cmd+N                  new window of the current app (tiles)
+Opt+Shift+q            close window
+Opt+h/j/k/l            focus left/down/up/right (wraps around)
+Opt+Shift+h/j/k/l      move window
+Opt+1..0               go to workspace (or click it in the bar)
+Opt+Shift+1..0         send window to workspace
+Opt+Tab                back to the last workspace
+Opt+Shift+Tab          move workspace to the next monitor
+Opt+f                  fullscreen in the workspace (Cmd+Return is macOS fullscreen)
+Opt+e                  toggle split: side by side / stacked
+Opt+s / Opt+w          stacked / tabbed (accordion); h/j/k/l flips through
+Opt+Shift+space        toggle floating
+Opt+r                  resize mode (h/j/k/l, Esc to leave)
+Opt+Shift+;            service mode: h/j/k/l join with neighbour, r reset layout, f float, Esc
+Opt+Shift+c            reload config
+Opt+Shift+d            Discord scratchpad toggle (launches it)
+Opt+Shift+g            Grok Bot scratchpad toggle
+Opt+Shift+a            Spotify scratchpad toggle
+Opt+Shift+u            Muse scratchpad toggle
+Opt+Shift+i            Claude desktop scratchpad toggle
+
+## workspaces
+1                      terminal (Ghostty, iTerm)
+2                      browser (Chrome, Dia, Arc, Safari)
+3                      code (Sublime, Xcode, Docker)
+4                      chat (Slack, Telegram, WhatsApp, Signal, Messages, Keybase, Zoom)
+5                      mail, notes, calendar
+6                      media (Music, Transmission)
+7                      hobby (Bambu Studio, MyWhoosh, GarageBand, iMovie)
+
+## ghostty
+Cmd+h/j/k/l            = Alt+h/j/k/l (tmux panes)
+Cmd+1..9               = Alt+1..9 (tmux windows)
+Cmd+o / Cmd+;          = Alt+o session picker / Alt+; last session
+Cmd+[ / Cmd+]          = Alt+[ / Alt+] previous / next tmux window
