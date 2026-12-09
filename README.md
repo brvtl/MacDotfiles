@@ -13,9 +13,13 @@ cd ~/code/MacDotfiles
 ```
 
 **Work machine:** `DOTFILES_PROFILE=work ./install.sh`. The profile is saved in
-`~/.config/dotfiles/profile`, so later runs (and plain `brew bundle`) remember it.
-Work skips personal apps and personal-project tools in the Brewfile (`unless work`)
-and writes a gitignored `git/config.local` with your work email and signing off.
+`~/.config/dotfiles/profile`, so later runs remember it. On work, install.sh:
+- installs packages from a gitignored `Brewfile.work` you keep on that Mac (falls
+  back to the shared `Brewfile` if there isn't one). Run it by hand with
+  `brew bundle --file=Brewfile.work`.
+- writes a gitignored `git/config.local` with your work email and signing off.
+- leaves `~/.claude/settings.json` as a local file instead of linking the repo's
+  (an existing link from an earlier install becomes a copy).
 Extra tmux project folders go in `SESSIONIZER_ROOTS` in the gitignored `zsh/.zshrc.local`.
 
 Refresh the Brewfile after installing things: `brew bundle dump --file=Brewfile --force --no-vscode --no-go --no-cargo --no-uv`

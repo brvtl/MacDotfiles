@@ -35,3 +35,5 @@ zsh/.zshrc.local
 
 # Machine-local git overrides (install.sh writes one on work machines)
 git/config.local
+# Work Mac's own package list (install.sh uses it on the work profile)
+Brewfile.work
