@@ -210,6 +210,7 @@ setup_symlinks() {
     create_symlink "$SCRIPT_DIR/mise" "$XDG_CONFIG_HOME/mise"
     create_symlink "$SCRIPT_DIR/tmux" "$XDG_CONFIG_HOME/tmux"
     create_symlink "$SCRIPT_DIR/doom" "$XDG_CONFIG_HOME/doom"
+    create_symlink "$SCRIPT_DIR/aerospace" "$XDG_CONFIG_HOME/aerospace"
 
     setup_claude
 
