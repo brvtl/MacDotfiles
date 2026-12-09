@@ -209,12 +209,22 @@ run = 'layout floating'
 if.window-title-regex-substring = 'Picture.in.Picture'
 run = 'layout floating'
 
-# Teams and Outlook pop-ups float; their main windows go to 4 and 5 below.
-# Teams's call window and pop-out chats tile next to the main window on 4.
+# Calls float. Teams: only the main window (titled after its sidebar section,
+# e.g. "Chat | Microsoft Teams", or just "Microsoft Teams" while loading)
+# tiles on 4; calls, meetings, pop-out chats and notifications float.
 [[on-window-detected]]
 if.app-id = 'com.microsoft.teams2'
-if.window-title-regex-substring = '(?i)notification'
+if.window-title-regex-substring = '^((Activity|Chat|Teams|Calendar|Calls|Files|OneDrive|Apps|Communities|Copilot|Search)( \|.*)?|Microsoft Teams)$'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
 run = 'layout floating'
+# Zoom: the meeting window floats, the app window tiles on 4
+[[on-window-detected]]
+if.app-id = 'us.zoom.xos'
+if.window-title-regex-substring = '(?i)meeting'
+run = 'layout floating'
+# Outlook reminders float; the main window and compose windows tile on 5
 [[on-window-detected]]
 if.app-id = 'com.microsoft.Outlook'
 if.window-title-regex-substring = '(?i)reminder'
@@ -274,9 +284,6 @@ if.app-id = 'keybase.Electron'
 run = 'move-node-to-workspace 4'
 [[on-window-detected]]
 if.app-id = 'us.zoom.xos'
-run = 'move-node-to-workspace 4'
-[[on-window-detected]]
-if.app-id = 'com.microsoft.teams2'
 run = 'move-node-to-workspace 4'
 
 # 5: Mail, notes, calendar
