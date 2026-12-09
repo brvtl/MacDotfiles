@@ -22,6 +22,14 @@ defaults write com.apple.dock autohide-delay -float 0
 defaults write com.apple.dock show-recents -bool false
 defaults write com.apple.dock mru-spaces -bool false           # don't reorder Spaces by recent use
 
+# --- Menu bar ---------------------------------------------------------------
+# Auto-hide the menu bar: SketchyBar (started by AeroSpace) takes its place.
+# Not on the work profile, which skips AeroSpace and SketchyBar.
+profile=$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/profile" 2>/dev/null || true)
+if [ "$profile" != work ]; then
+    defaults write NSGlobalDomain _HIHideMenuBar -bool true
+fi
+
 # --- Finder -----------------------------------------------------------------
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 defaults write com.apple.finder ShowPathbar -bool true

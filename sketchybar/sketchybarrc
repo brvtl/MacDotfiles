@@ -1,8 +1,8 @@
 #!/bin/bash
 # SketchyBar: the polybar replacement for AeroSpace (Gruvbox, FiraCode Nerd Font).
-# Sits just under the macOS menu bar. Workspaces on the left (focused one
-# yellow, empty ones hidden) and the focused app. No clock: the menu bar
-# and tmux already show the time.
+# Takes the place of the (auto-hidden) macOS menu bar. Left: workspaces
+# (focused one yellow, empty ones hidden) and the focused app. Right: battery
+# and clock.
 # AeroSpace starts it and sends `aerospace_workspace_change` on every switch.
 
 PLUGIN_DIR="$CONFIG_DIR/plugins"
@@ -12,13 +12,11 @@ BG=0xff282828
 FG=0xffebdbb2
 YELLOW=0xfffabd2f
 
-# topmost=window keeps the bar above windows (at the default level tiled
-# windows covered it). At that level it starts at the very top of the
-# screen, so push it below the menu bar: 33pt on a notched MacBook.
-MENUBAR=$(osascript -l JavaScript -e 'ObjC.import("AppKit"); const s=$.NSScreen.mainScreen; s.frame.size.height-(s.visibleFrame.origin.y+s.visibleFrame.size.height)' 2>/dev/null)
-MENUBAR=${MENUBAR:-33}
-
-sketchybar --bar position=top height=30 y_offset="$MENUBAR" margin=0 \
+# The macOS menu bar auto-hides (macos/defaults.sh), so the bar takes its
+# place at the very top: 32pt fills the strip beside a MacBook's notch.
+# topmost=window keeps it above windows; the menu bar still slides down over
+# it when the mouse touches the top edge.
+sketchybar --bar position=top height=32 y_offset=0 margin=0 notch_width=200 \
                  color=$BG border_width=0 shadow=off topmost=window
 
 sketchybar --default \
@@ -41,5 +39,12 @@ done
 sketchybar --add item front_app left \
   --subscribe front_app front_app_switched \
   --set front_app label.color=$YELLOW script="$PLUGIN_DIR/front_app.sh"
+
+# Right side: what the hidden menu bar used to show
+sketchybar --add item clock right \
+  --set clock update_freq=10 icon="󰃭" icon.color=$YELLOW script="$PLUGIN_DIR/clock.sh"
+sketchybar --add item battery right \
+  --subscribe battery power_source_change system_woke \
+  --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh"
 
 sketchybar --update

@@ -1,9 +1,9 @@
-// Resize and centre an app's front window on the screen it's on, below the
-// menu bar and SketchyBar, like the Arch scratchpad scripts (resize + move
+// Resize and centre an app's front window on the screen it's on, below
+// SketchyBar, like the Arch scratchpad scripts (resize + move
 // position). Usage: osascript -l JavaScript center.js <bundle-id>
 ObjC.import('AppKit');
 
-const BAR = 30;          // SketchyBar height
+const BAR = 32;          // SketchyBar height (it replaces the hidden menu bar)
 const FRACTION = 0.8;    // of the usable width/height
 const MAX_W = 1600, MAX_H = 1000;
 
@@ -28,8 +28,12 @@ function run(argv) {
 
   const f = best.frame, v = best.visibleFrame;
   const left = v.origin.x;
-  const top = primaryH - (v.origin.y + v.size.height) + BAR;   // below menu bar + bar
-  const W = v.size.width, H = v.size.height - BAR;
+  const screenTop = primaryH - (f.origin.y + f.size.height);
+  // macOS reserves the notch strip even with the menu bar hidden; the bar sits
+  // in it there, and needs its own BAR on displays without a notch.
+  const inset = (f.origin.y + f.size.height) - (v.origin.y + v.size.height);
+  const top = screenTop + Math.max(inset, BAR);
+  const W = v.size.width, H = v.size.height - (Math.max(inset, BAR) - inset);
   const w = Math.round(Math.min(W * FRACTION, MAX_W));
   const h = Math.round(Math.min(H * FRACTION, MAX_H));
   const x = Math.round(left + (W - w) / 2), y = Math.round(top + (H - h) / 2);

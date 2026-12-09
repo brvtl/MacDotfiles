@@ -38,13 +38,14 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
 
 key-mapping.preset = 'qwerty'
 
-# i3: gaps inner 10, outer 0. Top is just the 30px bar under the menu bar, so
-# windows sit flush against it like the other screen edges.
+# i3: gaps inner 10, outer 0. Top leaves room for the 32px bar: on the built-in
+# display macOS already reserves the notch strip the bar sits in, so 0 there;
+# on other displays (no notch, hidden menu bar) the bar needs its 32px.
 gaps.inner.horizontal = 10
 gaps.inner.vertical   = 10
 gaps.outer.left       = 0
 gaps.outer.bottom     = 0
-gaps.outer.top        = 30
+gaps.outer.top        = [{ monitor.'built-in' = 0 }, 32]
 gaps.outer.right      = 0
 
 # i3 put odd workspaces on the left monitor and even on the right. With only
