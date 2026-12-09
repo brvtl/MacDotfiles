@@ -1,0 +1,50 @@
+#!/bin/bash
+# SketchyBar: the polybar replacement for AeroSpace (Gruvbox, FiraCode Nerd Font).
+# Takes the place of the (auto-hidden) macOS menu bar. Left: workspaces
+# (focused one yellow, empty ones hidden) and the focused app. Right: battery
+# and clock.
+# AeroSpace starts it and sends `aerospace_workspace_change` on every switch.
+
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+export PATH="/opt/homebrew/bin:$PATH"
+
+BG=0xff282828
+FG=0xffebdbb2
+YELLOW=0xfffabd2f
+
+# The macOS menu bar auto-hides (macos/defaults.sh), so the bar takes its
+# place at the very top: 32pt fills the strip beside a MacBook's notch.
+# topmost=window keeps it above windows; the menu bar still slides down over
+# it when the mouse touches the top edge.
+sketchybar --bar position=top height=32 y_offset=0 margin=0 notch_width=200 \
+                 color=$BG border_width=0 shadow=off topmost=window
+
+sketchybar --default \
+  icon.font="FiraCode Nerd Font:Bold:14.0" label.font="FiraCode Nerd Font:Regular:13.0" \
+  icon.color=$FG label.color=$FG padding_left=4 padding_right=4 \
+  label.padding_left=6 label.padding_right=6 \
+  background.height=22 background.corner_radius=11
+
+sketchybar --add event aerospace_workspace_change
+
+# S is the hidden scratchpad workspace (aerospace/scratchpad.sh)
+for sid in $(aerospace list-workspaces --all | grep -vx S); do
+  sketchybar --add item "space.$sid" left \
+    --subscribe "space.$sid" aerospace_workspace_change front_app_switched \
+    --set "space.$sid" label="$sid" label.width=26 label.align=center \
+          click_script="aerospace workspace $sid" \
+          script="$PLUGIN_DIR/aerospace.sh $sid"
+done
+
+sketchybar --add item front_app left \
+  --subscribe front_app front_app_switched \
+  --set front_app label.color=$YELLOW script="$PLUGIN_DIR/front_app.sh"
+
+# Right side: what the hidden menu bar used to show
+sketchybar --add item clock right \
+  --set clock update_freq=10 icon="󰃭" icon.color=$YELLOW script="$PLUGIN_DIR/clock.sh"
+sketchybar --add item battery right \
+  --subscribe battery power_source_change system_woke \
+  --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh"
+
+sketchybar --update

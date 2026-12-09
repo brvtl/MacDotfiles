@@ -1,0 +1,329 @@
+# AeroSpace: i3-style tiling for macOS, ported from ArchDotfiles' i3/config.
+# Docs: https://nikitabobko.github.io/AeroSpace/guide
+#
+# Mod key is Option: on a Mac keyboard it sits where Super does on a PC, so
+# the i3 muscle memory carries over (mod+hjkl focus, mod+shift+hjkl move,
+# mod+1-0 workspaces). tmux's Alt bindings moved to Cmd, which sits where PC
+# Alt does: Ghostty turns Cmd+h/j/k/l, Cmd+1-9, Cmd+o etc. into Alt (see
+# ghostty/config).
+# Quit from the menu-bar icon to go back to plain macOS windows.
+
+config-version = 2
+
+start-at-login = true
+auto-reload-config = true
+
+# The bar (SketchyBar, polybar's stand-in) and the focus border (JankyBorders,
+# i3 client.focused yellow) start and stop with AeroSpace.
+after-startup-command = [
+  'exec-and-forget /opt/homebrew/bin/sketchybar',
+  'exec-and-forget /opt/homebrew/bin/borders active_color=0xffd79921 inactive_color=0xff3c3836 width=3.0',
+]
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# Tell the bar which workspace is focused
+exec-on-workspace-change = ['/bin/bash', '-c',
+  '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE']
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+focus-follows-mouse.enabled = false   # i3: focus_follows_mouse no
+
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+
+key-mapping.preset = 'qwerty'
+
+# i3: gaps inner 10, outer 0. Top leaves room for the 32px bar: on the built-in
+# display macOS already reserves the notch strip the bar sits in, so 0 there;
+# on other displays (no notch, hidden menu bar) the bar needs its 32px.
+gaps.inner.horizontal = 10
+gaps.inner.vertical   = 10
+gaps.outer.left       = 0
+gaps.outer.bottom     = 0
+gaps.outer.top        = [{ monitor.'built-in' = 0 }, 32]
+gaps.outer.right      = 0
+
+# i3 put odd workspaces on the left monitor and even on the right. With only
+# one display connected, everything stays on it.
+[workspace-to-monitor-force-assignment]
+1 = 'main'
+3 = 'main'
+5 = 'main'
+7 = 'main'
+9 = 'main'
+2 = ['secondary', 'main']
+4 = ['secondary', 'main']
+6 = ['secondary', 'main']
+8 = ['secondary', 'main']
+10 = ['secondary', 'main']
+
+[mode.main.binding]
+# New window in the running Ghostty (AppleScript). `open -na` started a second
+# Ghostty app whose windows AeroSpace never picked up, so they floated on top.
+alt-enter = '''exec-and-forget osascript -e 'tell application "Ghostty" to new window' '''
+alt-shift-q = 'close'
+
+alt-h = 'focus --boundaries-action wrap-around-the-workspace left'
+alt-j = 'focus --boundaries-action wrap-around-the-workspace down'
+alt-k = 'focus --boundaries-action wrap-around-the-workspace up'
+alt-l = 'focus --boundaries-action wrap-around-the-workspace right'
+
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+alt-shift-left  = 'move left'
+alt-shift-down  = 'move down'
+alt-shift-up    = 'move up'
+alt-shift-right = 'move right'
+
+alt-f = 'fullscreen'
+alt-s = 'layout v_accordion'              # i3 layout stacking
+alt-w = 'layout h_accordion'              # i3 layout tabbed
+alt-e = 'layout tiles horizontal vertical' # i3 layout toggle split
+alt-shift-space = 'layout floating tiling'
+
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-0 = 'workspace 10'
+
+alt-shift-1 = ['move-node-to-workspace 1', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-2 = ['move-node-to-workspace 2', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-3 = ['move-node-to-workspace 3', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-4 = ['move-node-to-workspace 4', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-5 = ['move-node-to-workspace 5', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-6 = ['move-node-to-workspace 6', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-7 = ['move-node-to-workspace 7', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-8 = ['move-node-to-workspace 8', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-9 = ['move-node-to-workspace 9', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-0 = ['move-node-to-workspace 10', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+
+alt-tab = 'workspace-back-and-forth'
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# Cheatsheet (tmux + these keys), like Super+/ on Arch
+alt-slash = 'exec-and-forget ~/.config/aerospace/cheatsheet.sh'
+
+# Scratchpads, as on Arch: toggle the app onto this workspace / hide it
+alt-shift-d = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.hnc.Discord'
+alt-shift-g = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.anysphere.sand'
+alt-shift-a = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.spotify.client'
+alt-shift-u = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.meta.endo'
+alt-shift-i = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.anthropic.claudefordesktop'
+alt-shift-m = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.apple.MobileSMS'
+
+alt-shift-c = 'reload-config'
+alt-r = 'mode resize'
+# Service mode: join windows (i3 split h/v), reset layout, float toggle
+alt-shift-semicolon = 'mode service'
+
+[mode.resize.binding]
+h = 'resize width -50'
+j = 'resize height +50'
+k = 'resize height -50'
+l = 'resize width +50'
+enter = 'mode main'
+esc = 'mode main'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+h = ['join-with left', 'mode main']
+j = ['join-with down', 'mode main']
+k = ['join-with up', 'mode main']
+l = ['join-with right', 'mode main']
+
+# --- App placement -----------------------------------------------------------
+# 1 Terminal · 2 Browser · 3 Code · 4 Chat (Teams) · 5 Mail/Notes (Outlook) · 6 Media · 7 Hobby
+# Shared by the personal and work profiles; rules for apps a Mac doesn't have do nothing.
+# Apps not listed tile on whatever workspace you're on. First match wins.
+# Find an app's id with: osascript -e 'id of app "Name"'
+
+# Scratchpad apps float wherever they open; ⌥⇧letter toggles them
+# (scratchpad.sh hides them on workspace S, which the bar leaves out).
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.anysphere.sand'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.meta.endo'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.MobileSMS'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.openai.codex'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.openai.chat'
+run = 'layout floating'
+
+# Floating: small utility windows that don't tile well
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.1password.1password'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.express.vpn'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'io.tailscale.ipn.macsys'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.Preview'
+run = 'layout floating'
+[[on-window-detected]]
+if.window-title-regex-substring = 'Picture.in.Picture'
+run = 'layout floating'
+
+# Calls float. Teams: only the main window (titled after its sidebar section,
+# e.g. "Chat | Microsoft Teams", or just "Microsoft Teams" while loading)
+# tiles on 4; calls, meetings, pop-out chats and notifications float.
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
+if.window-title-regex-substring = '^((Activity|Chat|Teams|Calendar|Calls|Files|OneDrive|Apps|Communities|Copilot|Search)( \|.*)?|Microsoft Teams)$'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
+run = 'layout floating'
+# Zoom: the meeting window floats, the app window tiles on 4
+[[on-window-detected]]
+if.app-id = 'us.zoom.xos'
+if.window-title-regex-substring = '(?i)meeting'
+run = 'layout floating'
+# Outlook reminders float; the main window and compose windows tile on 5
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Outlook'
+if.window-title-regex-substring = '(?i)reminder'
+run = 'layout floating'
+
+# 1: Terminal. Only sorted when AeroSpace starts; a new terminal (⌥Enter)
+# opens next to the focused window, wherever you are.
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+if.during-aerospace-startup = true
+run = 'move-node-to-workspace 1'
+[[on-window-detected]]
+if.app-id = 'com.googlecode.iterm2'
+if.during-aerospace-startup = true
+run = 'move-node-to-workspace 1'
+
+# 2: Browser
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+if.app-id = 'company.thebrowser.dia'
+run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+if.app-id = 'company.thebrowser.Browser'
+run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+if.app-id = 'com.apple.Safari'
+run = 'move-node-to-workspace 2'
+
+# 3: Code
+[[on-window-detected]]
+if.app-id = 'com.sublimetext.4'
+run = 'move-node-to-workspace 3'
+[[on-window-detected]]
+if.app-id = 'com.apple.dt.Xcode'
+run = 'move-node-to-workspace 3'
+[[on-window-detected]]
+if.app-id = 'com.electron.dockerdesktop'
+run = 'move-node-to-workspace 3'
+
+# 4: Chat
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'ru.keepcoder.Telegram'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'net.whatsapp.WhatsApp'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'org.whispersystems.signal-desktop'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'keybase.Electron'
+run = 'move-node-to-workspace 4'
+[[on-window-detected]]
+if.app-id = 'us.zoom.xos'
+run = 'move-node-to-workspace 4'
+
+# 5: Mail, notes, calendar
+[[on-window-detected]]
+if.app-id = 'com.apple.mail'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.apple.Notes'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.apple.iCal'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.apple.reminders'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.apple.AddressBook'
+run = 'move-node-to-workspace 5'
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Outlook'
+run = 'move-node-to-workspace 5'
+
+# 6: Media
+[[on-window-detected]]
+if.app-id = 'com.apple.Music'
+run = 'move-node-to-workspace 6'
+[[on-window-detected]]
+if.app-id = 'org.m0k.transmission'
+run = 'move-node-to-workspace 6'
+
+# 7: Hobby
+[[on-window-detected]]
+if.app-id = 'com.bambulab.bambu-studio'
+run = 'move-node-to-workspace 7'
+[[on-window-detected]]
+if.app-id = 'com.whoosh.whooshgame'
+run = 'move-node-to-workspace 7'
+[[on-window-detected]]
+if.app-id = 'com.apple.garageband10'
+run = 'move-node-to-workspace 7'
+[[on-window-detected]]
+if.app-id = 'com.apple.iMovieApp'
+run = 'move-node-to-workspace 7'

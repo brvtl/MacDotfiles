@@ -25,13 +25,14 @@ Refresh the Brewfile after installing things: `brew bundle dump --file=Brewfile 
 - **Brewfile** - every Homebrew formula, cask and tap on the Mac
 - **macOS settings** - keyboard repeat, Dock, Finder, screenshots (`macos/defaults.sh`)
 - **ZSH** - Oh My Zsh + Starship prompt + aliases/functions
-- **Ghostty** - main terminal (Gruvbox, Option acts as Alt for tmux)
+- **Ghostty** - main terminal (Gruvbox; Cmd+h/j/k/l, Cmd+1–9, Cmd+o send Alt for tmux, since Option belongs to AeroSpace)
 - **Alacritty** - backup terminal
 - **Raycast** - script commands in `raycast/scripts` (add the folder in Raycast → Settings → Extensions → Script Commands)
 - **Git** - 1Password SSH signing, GitHub CLI credentials, delta pager
 - **LazyGit** - Terminal UI for git
 - **tmux** - oh-my-tmux + Gruvbox pill status bar, resurrect/continuum, fzf session picker, searchable cheatsheet (`prefix ?`), every terminal starts in tmux
 - **Doom Emacs** - Go, Python, JS/TS, Terraform, Magit
+- **AeroSpace** - i3-style tiling ported from ArchDotfiles (mod = Option, where Super sits on a PC keyboard: `hjkl` focus, `shift+hjkl` move, `1`–`0` workspaces, `r` resize). ⌥/ opens the cheatsheet, ⌥⇧d/g/a/u/i/m toggle Discord/Grok Bot/Spotify/Muse/Claude/Messages as i3-style scratchpads. SketchyBar replaces the auto-hidden macOS menu bar (`macos/defaults.sh`) with workspaces, battery and clock; JankyBorders draws the focus border. Personal and work profiles (Teams on 4, Outlook on 5); quit AeroSpace from the menu bar to go back to normal windows
 - **Starship** - Cross-shell prompt
 - **Claude Code** - AI dev tool config + agents
 
@@ -49,6 +50,9 @@ Everything lives under `~/.config/` via directory symlinks:
 ~/.config/lazygit/           -> repo/lazygit/
 ~/.config/tmux/              -> repo/tmux/
 ~/.config/doom/              -> repo/doom/
+~/.config/aerospace/         -> repo/aerospace/
+~/.config/sketchybar/        -> repo/sketchybar/
+~/.config/cheatsheet/        -> repo/cheatsheet/ (Mac keys, shown with the tmux sheet by ⌥/)
 ~/.claude                    -> ~/.config/claude/ (real dir; settings.json, commands/, statusline -> repo/claude/)
 ```
 

@@ -31,3 +31,24 @@ keybind = shift+enter=text:\x1b\r
 
 # Cmd+/ (Super+/ on Arch) opens the tmux cheatsheet: send Alt+/ for tmux's M-/ binding.
 keybind = cmd+/=text:\x1b/
+
+# tmux's Alt bindings live on Cmd (Option is AeroSpace's mod, like Super in
+# i3 on Arch): Cmd+key sends Alt+key. Overrides Ghostty's Cmd+1-9 tab
+# switching and Cmd+H hide, which tmux replaces anyway.
+keybind = cmd+h=text:\x1bh
+keybind = cmd+j=text:\x1bj
+keybind = cmd+k=text:\x1bk
+keybind = cmd+l=text:\x1bl
+keybind = cmd+o=text:\x1bo
+keybind = cmd+semicolon=text:\x1b;
+keybind = cmd+left_bracket=text:\x1b[
+keybind = cmd+right_bracket=text:\x1b]
+keybind = cmd+digit_1=text:\x1b1
+keybind = cmd+digit_2=text:\x1b2
+keybind = cmd+digit_3=text:\x1b3
+keybind = cmd+digit_4=text:\x1b4
+keybind = cmd+digit_5=text:\x1b5
+keybind = cmd+digit_6=text:\x1b6
+keybind = cmd+digit_7=text:\x1b7
+keybind = cmd+digit_8=text:\x1b8
+keybind = cmd+digit_9=text:\x1b9
