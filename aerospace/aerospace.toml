@@ -120,6 +120,7 @@ alt-shift-g = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.anysphere.s
 alt-shift-a = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.spotify.client'
 alt-shift-u = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.meta.endo'
 alt-shift-i = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.anthropic.claudefordesktop'
+alt-shift-m = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.apple.MobileSMS'
 
 alt-shift-c = 'reload-config'
 alt-r = 'mode resize'
@@ -165,6 +166,9 @@ if.app-id = 'com.meta.endo'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.MobileSMS'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.openai.codex'
@@ -250,9 +254,6 @@ if.app-id = 'net.whatsapp.WhatsApp'
 run = 'move-node-to-workspace 4'
 [[on-window-detected]]
 if.app-id = 'org.whispersystems.signal-desktop'
-run = 'move-node-to-workspace 4'
-[[on-window-detected]]
-if.app-id = 'com.apple.MobileSMS'
 run = 'move-node-to-workspace 4'
 [[on-window-detected]]
 if.app-id = 'keybase.Electron'

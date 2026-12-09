@@ -27,12 +27,13 @@ Opt+Shift+g            Grok Bot scratchpad toggle
 Opt+Shift+a            Spotify scratchpad toggle
 Opt+Shift+u            Muse scratchpad toggle
 Opt+Shift+i            Claude desktop scratchpad toggle
+Opt+Shift+m            Messages scratchpad toggle
 
 ## workspaces
 1                      terminal (Ghostty, iTerm)
 2                      browser (Chrome, Dia, Arc, Safari)
 3                      code (Sublime, Xcode, Docker)
-4                      chat (Slack, Telegram, WhatsApp, Signal, Messages, Keybase, Zoom)
+4                      chat (Slack, Telegram, WhatsApp, Signal, Keybase, Zoom)
 5                      mail, notes, calendar
 6                      media (Music, Transmission)
 7                      hobby (Bambu Studio, MyWhoosh, GarageBand, iMovie)

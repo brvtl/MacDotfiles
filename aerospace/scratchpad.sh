@@ -33,6 +33,8 @@ if [[ $win == "$focused" ]]; then
   aerospace move-node-to-workspace --window-id "$win" S
 else
   [[ $ws != "$here" ]] && aerospace move-node-to-workspace --window-id "$win" "$here"
+  # Float it in case it was opened before its float rule existed
+  aerospace layout --window-id "$win" floating 2>/dev/null
   aerospace focus --window-id "$win"
   center
 fi
