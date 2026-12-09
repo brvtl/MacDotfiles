@@ -61,7 +61,9 @@ gaps.outer.right      = 0
 10 = ['secondary', 'main']
 
 [mode.main.binding]
-alt-enter = 'exec-and-forget open -na Ghostty'
+# New window in the running Ghostty (AppleScript). `open -na` started a second
+# Ghostty app whose windows AeroSpace never picked up, so they floated on top.
+alt-enter = '''exec-and-forget osascript -e 'tell application "Ghostty" to new window' '''
 alt-shift-q = 'close'
 
 alt-h = 'focus left'
@@ -181,12 +183,16 @@ run = 'layout floating'
 if.window-title-regex-substring = 'Picture.in.Picture'
 run = 'layout floating'
 
-# Workspace 1: terminals and editors
+# Workspace 1: terminals and editors. Terminals only when AeroSpace starts
+# (sorting what's already open); a new one opens where you are, next to the
+# focused window, like mod+Enter in i3.
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
+if.during-aerospace-startup = true
 run = 'move-node-to-workspace 1'
 [[on-window-detected]]
 if.app-id = 'com.googlecode.iterm2'
+if.during-aerospace-startup = true
 run = 'move-node-to-workspace 1'
 [[on-window-detected]]
 if.app-id = 'com.sublimetext.4'
