@@ -1,9 +1,11 @@
 # AeroSpace: i3-style tiling for macOS, ported from ArchDotfiles' i3/config.
 # Docs: https://nikitabobko.github.io/AeroSpace/guide
 #
-# Mod key is Ctrl+Option (i3's Super). Plain Option is taken: Ghostty sends it
-# as Alt and tmux binds Alt+h/j/k/l, Alt+1-9, Alt+o, Alt+/. Same keys as i3
-# otherwise: mod+hjkl focus, mod+shift+hjkl move, mod+1-0 workspaces.
+# Mod key is Option: on a Mac keyboard it sits where Super does on a PC, so
+# the i3 muscle memory carries over (mod+hjkl focus, mod+shift+hjkl move,
+# mod+1-0 workspaces). tmux's Alt bindings moved to Cmd, which sits where PC
+# Alt does: Ghostty turns Cmd+h/j/k/l, Cmd+1-9, Cmd+o etc. into Alt (see
+# ghostty/config).
 # Quit from the menu-bar icon to go back to plain macOS windows.
 
 config-version = 2
@@ -11,8 +13,10 @@ config-version = 2
 start-at-login = true
 auto-reload-config = true
 
-# Window border (i3 client.focused yellow) via JankyBorders; Gruvbox colours.
+# The bar (SketchyBar, polybar's stand-in) and the focus border (JankyBorders,
+# i3 client.focused yellow) start and stop with AeroSpace.
 after-startup-command = [
+  'exec-and-forget /opt/homebrew/bin/sketchybar',
   'exec-and-forget /opt/homebrew/bin/borders active_color=0xffd79921 inactive_color=0xff3c3836 width=3.0',
 ]
 
@@ -23,6 +27,10 @@ accordion-padding = 30
 default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
 
+# Tell the bar which workspace is focused
+exec-on-workspace-change = ['/bin/bash', '-c',
+  '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE']
+
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 focus-follows-mouse.enabled = false   # i3: focus_follows_mouse no
 
@@ -30,12 +38,12 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
 
 key-mapping.preset = 'qwerty'
 
-# i3: gaps inner 10, outer 0
+# i3: gaps inner 10, outer 0, top 40 (room for the 30px bar under the menu bar)
 gaps.inner.horizontal = 10
 gaps.inner.vertical   = 10
 gaps.outer.left       = 0
 gaps.outer.bottom     = 0
-gaps.outer.top        = 0
+gaps.outer.top        = 40
 gaps.outer.right      = 0
 
 # i3 put odd workspaces on the left monitor and even on the right. With only
@@ -53,58 +61,58 @@ gaps.outer.right      = 0
 10 = ['secondary', 'main']
 
 [mode.main.binding]
-ctrl-alt-enter = 'exec-and-forget open -na Ghostty'
-ctrl-alt-shift-q = 'close'
+alt-enter = 'exec-and-forget open -na Ghostty'
+alt-shift-q = 'close'
 
-ctrl-alt-h = 'focus left'
-ctrl-alt-j = 'focus down'
-ctrl-alt-k = 'focus up'
-ctrl-alt-l = 'focus right'
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
 
-ctrl-alt-shift-h = 'move left'
-ctrl-alt-shift-j = 'move down'
-ctrl-alt-shift-k = 'move up'
-ctrl-alt-shift-l = 'move right'
-ctrl-alt-shift-left  = 'move left'
-ctrl-alt-shift-down  = 'move down'
-ctrl-alt-shift-up    = 'move up'
-ctrl-alt-shift-right = 'move right'
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+alt-shift-left  = 'move left'
+alt-shift-down  = 'move down'
+alt-shift-up    = 'move up'
+alt-shift-right = 'move right'
 
-ctrl-alt-f = 'fullscreen'
-ctrl-alt-s = 'layout v_accordion'              # i3 layout stacking
-ctrl-alt-w = 'layout h_accordion'              # i3 layout tabbed
-ctrl-alt-e = 'layout tiles horizontal vertical' # i3 layout toggle split
-ctrl-alt-shift-space = 'layout floating tiling'
+alt-f = 'fullscreen'
+alt-s = 'layout v_accordion'              # i3 layout stacking
+alt-w = 'layout h_accordion'              # i3 layout tabbed
+alt-e = 'layout tiles horizontal vertical' # i3 layout toggle split
+alt-shift-space = 'layout floating tiling'
 
-ctrl-alt-1 = 'workspace 1'
-ctrl-alt-2 = 'workspace 2'
-ctrl-alt-3 = 'workspace 3'
-ctrl-alt-4 = 'workspace 4'
-ctrl-alt-5 = 'workspace 5'
-ctrl-alt-6 = 'workspace 6'
-ctrl-alt-7 = 'workspace 7'
-ctrl-alt-8 = 'workspace 8'
-ctrl-alt-9 = 'workspace 9'
-ctrl-alt-0 = 'workspace 10'
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-0 = 'workspace 10'
 
-ctrl-alt-shift-1 = 'move-node-to-workspace 1'
-ctrl-alt-shift-2 = 'move-node-to-workspace 2'
-ctrl-alt-shift-3 = 'move-node-to-workspace 3'
-ctrl-alt-shift-4 = 'move-node-to-workspace 4'
-ctrl-alt-shift-5 = 'move-node-to-workspace 5'
-ctrl-alt-shift-6 = 'move-node-to-workspace 6'
-ctrl-alt-shift-7 = 'move-node-to-workspace 7'
-ctrl-alt-shift-8 = 'move-node-to-workspace 8'
-ctrl-alt-shift-9 = 'move-node-to-workspace 9'
-ctrl-alt-shift-0 = 'move-node-to-workspace 10'
+alt-shift-1 = ['move-node-to-workspace 1', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-2 = ['move-node-to-workspace 2', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-3 = ['move-node-to-workspace 3', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-4 = ['move-node-to-workspace 4', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-5 = ['move-node-to-workspace 5', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-6 = ['move-node-to-workspace 6', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-7 = ['move-node-to-workspace 7', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-8 = ['move-node-to-workspace 8', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-9 = ['move-node-to-workspace 9', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-shift-0 = ['move-node-to-workspace 10', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
 
-ctrl-alt-tab = 'workspace-back-and-forth'
-ctrl-alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+alt-tab = 'workspace-back-and-forth'
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
-ctrl-alt-shift-c = 'reload-config'
-ctrl-alt-r = 'mode resize'
+alt-shift-c = 'reload-config'
+alt-r = 'mode resize'
 # Service mode: join windows (i3 split h/v), reset layout, float toggle
-ctrl-alt-shift-semicolon = 'mode service'
+alt-shift-semicolon = 'mode service'
 
 [mode.resize.binding]
 h = 'resize width -50'

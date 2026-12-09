@@ -211,6 +211,7 @@ setup_symlinks() {
     create_symlink "$SCRIPT_DIR/tmux" "$XDG_CONFIG_HOME/tmux"
     create_symlink "$SCRIPT_DIR/doom" "$XDG_CONFIG_HOME/doom"
     create_symlink "$SCRIPT_DIR/aerospace" "$XDG_CONFIG_HOME/aerospace"
+    create_symlink "$SCRIPT_DIR/sketchybar" "$XDG_CONFIG_HOME/sketchybar"
 
     setup_claude
 

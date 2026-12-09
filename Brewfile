@@ -63,6 +63,8 @@ brew "stripe/stripe-cli/stripe" unless ghastly || work
 brew "summarize" unless work
 # Window borders for the focused window (JankyBorders, started by AeroSpace)
 brew "felixkratz/formulae/borders" unless ghastly || work
+# Status bar with workspaces and clock (config: sketchybar/, started by AeroSpace)
+brew "felixkratz/formulae/sketchybar" unless ghastly || work
 # Terminal multiplexer
 brew "tmux"
 # Extract RAR, 7z, zip and other archives (`unar file.rar`)

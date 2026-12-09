@@ -25,14 +25,14 @@ Refresh the Brewfile after installing things: `brew bundle dump --file=Brewfile 
 - **Brewfile** - every Homebrew formula, cask and tap on the Mac
 - **macOS settings** - keyboard repeat, Dock, Finder, screenshots (`macos/defaults.sh`)
 - **ZSH** - Oh My Zsh + Starship prompt + aliases/functions
-- **Ghostty** - main terminal (Gruvbox, Option acts as Alt for tmux)
+- **Ghostty** - main terminal (Gruvbox; Cmd+h/j/k/l, Cmd+1–9, Cmd+o send Alt for tmux, since Option belongs to AeroSpace)
 - **Alacritty** - backup terminal
 - **Raycast** - script commands in `raycast/scripts` (add the folder in Raycast → Settings → Extensions → Script Commands)
 - **Git** - 1Password SSH signing, GitHub CLI credentials, delta pager
 - **LazyGit** - Terminal UI for git
 - **tmux** - oh-my-tmux + Gruvbox pill status bar, resurrect/continuum, fzf session picker, searchable cheatsheet (`prefix ?`), every terminal starts in tmux
 - **Doom Emacs** - Go, Python, JS/TS, Terraform, Magit
-- **AeroSpace** - i3-style tiling ported from ArchDotfiles (mod = Ctrl+Option: `hjkl` focus, `shift+hjkl` move, `1`–`0` workspaces, `r` resize), with JankyBorders for the focused-window border. Personal Macs only; quit it from the menu bar to go back to normal windows
+- **AeroSpace** - i3-style tiling ported from ArchDotfiles (mod = Option, where Super sits on a PC keyboard: `hjkl` focus, `shift+hjkl` move, `1`–`0` workspaces, `r` resize). SketchyBar under the menu bar shows workspaces and the clock; JankyBorders draws the focus border. Personal Macs only; quit AeroSpace from the menu bar to go back to normal windows
 - **Starship** - Cross-shell prompt
 - **Claude Code** - AI dev tool config + agents
 
@@ -51,6 +51,7 @@ Everything lives under `~/.config/` via directory symlinks:
 ~/.config/tmux/              -> repo/tmux/
 ~/.config/doom/              -> repo/doom/
 ~/.config/aerospace/         -> repo/aerospace/
+~/.config/sketchybar/        -> repo/sketchybar/
 ~/.claude                    -> ~/.config/claude/ (real dir; settings.json, commands/, statusline -> repo/claude/)
 ```
 

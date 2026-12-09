@@ -1,0 +1,46 @@
+#!/bin/bash
+# SketchyBar: the polybar replacement for AeroSpace (Gruvbox, FiraCode Nerd Font).
+# Sits just under the macOS menu bar. Workspaces on the left (focused one
+# yellow, empty ones hidden), focused app next to them, date/time centred.
+# AeroSpace starts it and sends `aerospace_workspace_change` on every switch.
+
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+export PATH="/opt/homebrew/bin:$PATH"
+
+BG=0xff282828
+BG1=0xff3c3836
+FG=0xffebdbb2
+YELLOW=0xfffabd2f
+
+# Menu bar height (33pt on a notched MacBook); the bar goes just below it.
+MENUBAR=$(osascript -l JavaScript -e 'ObjC.import("AppKit"); const s=$.NSScreen.mainScreen; s.frame.size.height-(s.visibleFrame.origin.y+s.visibleFrame.size.height)' 2>/dev/null)
+MENUBAR=${MENUBAR:-33}
+
+sketchybar --bar position=top height=30 y_offset="$MENUBAR" margin=0 \
+                 color=$BG border_width=0 shadow=off topmost=off
+
+sketchybar --default \
+  icon.font="FiraCode Nerd Font:Bold:14.0" label.font="FiraCode Nerd Font:Regular:13.0" \
+  icon.color=$FG label.color=$FG padding_left=4 padding_right=4 \
+  label.padding_left=6 label.padding_right=6 \
+  background.height=22 background.corner_radius=11
+
+sketchybar --add event aerospace_workspace_change
+
+for sid in $(aerospace list-workspaces --all); do
+  sketchybar --add item "space.$sid" left \
+    --subscribe "space.$sid" aerospace_workspace_change front_app_switched \
+    --set "space.$sid" label="$sid" label.width=26 label.align=center \
+          click_script="aerospace workspace $sid" \
+          script="$PLUGIN_DIR/aerospace.sh $sid"
+done
+
+sketchybar --add item front_app left \
+  --subscribe front_app front_app_switched \
+  --set front_app label.color=$YELLOW script="$PLUGIN_DIR/front_app.sh"
+
+sketchybar --add item clock center \
+  --set clock update_freq=5 icon="󰃭" icon.color=$YELLOW \
+        background.color=$BG1 script="$PLUGIN_DIR/clock.sh"
+
+sketchybar --update
