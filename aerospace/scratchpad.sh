@@ -1,7 +1,8 @@
 #!/bin/bash
 # i3-style scratchpad toggle for one app (⌥⇧letter, bound in aerospace.toml).
 #   not running / no window -> launch it, floating and centred here
-#   focused                 -> hide it on the hidden workspace "S"
+#   on this workspace       -> hide it on the hidden workspace "S", like i3,
+#                              even if another window has focus
 #   anywhere else           -> bring it here, focused and centred (center.js)
 # Usage: scratchpad.sh <bundle-id>
 export PATH="/opt/homebrew/bin:$PATH"
@@ -27,9 +28,8 @@ if [[ -z $win ]]; then
 fi
 
 here=$(aerospace list-workspaces --focused)
-focused=$(aerospace list-windows --focused --format '%{window-id}' 2>/dev/null)
 
-if [[ $win == "$focused" ]]; then
+if [[ $ws == "$here" ]]; then
   aerospace move-node-to-workspace --window-id "$win" S
 else
   [[ $ws != "$here" ]] && aerospace move-node-to-workspace --window-id "$win" "$here"
