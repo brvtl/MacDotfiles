@@ -29,8 +29,14 @@ fi
 
 here=$(aerospace list-workspaces --focused)
 
-if [[ $ws == "$here" ]]; then
+if [[ $ws == "$here" && $here != S ]]; then
   aerospace move-node-to-workspace --window-id "$win" S
+  # Some apps (Claude Duet) re-activate as they lose focus, which drags
+  # AeroSpace onto S; stay on the workspace we were on.
+  for _ in $(seq 1 15); do
+    sleep 0.1
+    [[ $(aerospace list-workspaces --focused) == S ]] && aerospace workspace "$here"
+  done
 else
   [[ $ws != "$here" ]] && aerospace move-node-to-workspace --window-id "$win" "$here"
   # Float it in case it was opened before its float rule existed
