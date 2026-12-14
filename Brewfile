@@ -81,6 +81,8 @@ cask "chatgpt"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# Claude Duet: Anthropic's AI agent desktop app
+cask "claude-duet"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Voice and text chat software
