@@ -123,6 +123,7 @@ alt-shift-a = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.spotify.cli
 alt-shift-u = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.meta.endo'
 alt-shift-i = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.anthropic.claudefordesktop'
 alt-shift-m = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.apple.MobileSMS'
+alt-shift-o = 'exec-and-forget ~/.config/aerospace/scratchpad.sh com.anthropic.aibo.macOS'
 
 alt-shift-c = 'reload-config'
 alt-r = 'mode resize'
@@ -169,6 +170,9 @@ if.app-id = 'com.meta.endo'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.anthropic.aibo.macOS'   # Claude Duet
 run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.apple.MobileSMS'

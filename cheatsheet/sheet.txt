@@ -27,6 +27,7 @@ Opt+Shift+g            Grok Bot scratchpad toggle
 Opt+Shift+a            Spotify scratchpad toggle
 Opt+Shift+u            Muse scratchpad toggle
 Opt+Shift+i            Claude desktop scratchpad toggle
+Opt+Shift+o            Claude Duet scratchpad toggle
 Opt+Shift+m            Messages scratchpad toggle
 
 ## workspaces
